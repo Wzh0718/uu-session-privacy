@@ -1,0 +1,13 @@
+[Unit]
+Description=Black out local displays during UU Remote and lock on disconnect
+PartOf=graphical-session.target
+
+[Service]
+Type=exec
+ExecStart=/usr/bin/python3 %h/.local/libexec/uu-screen-privacy.py auto
+ExecStopPost=/usr/bin/python3 %h/.local/libexec/uu-screen-privacy.py auto-stop
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target
